@@ -446,7 +446,7 @@ section.block .sub{color:var(--muted);max-width:62ch;margin-top:var(--space-2)}
 .hero .searchbar{animation:hf-rise var(--motion-med) var(--motion-ease) both;animation-delay:calc(7*var(--motion-step))}
 .hero .hero-facts{animation:hf-rise var(--motion-med) var(--motion-ease) both;animation-delay:calc(8*var(--motion-step))}
 /* Listing grid: cards enter in reading order, fixed --motion-step per index (JS caps
-   --i at 11, so the last card starts at 660ms). Only applied while #grid carries
+   --i at 7, so the last card starts at 420ms — List B #9 motion-design stagger budget: total under 500ms). Only applied while #grid carries
    .grid-enter, which renderGrid adds only when the result set actually changes. */
 #grid.grid-enter .card{animation:hf-rise var(--motion-med) var(--motion-ease) both;animation-delay:calc(var(--i,0)*var(--motion-step))}
 /* Booking flow as timeline clips: photo (0ms), title + meta (90ms), booking slip (180ms). */
@@ -613,7 +613,8 @@ section.block .sub{color:var(--muted);max-width:62ch;margin-top:var(--space-2)}
 .overlay{position:fixed;inset:0;background:var(--shade-mid);display:none;place-items:end center;z-index:60}
 .overlay.open{display:grid}
 @keyframes sheet{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.modal{background:var(--surface);color:var(--ink);width:min(560px,100%);max-height:88vh;overflow:auto;overscroll-behavior:contain;border-radius:4px 4px 0 0;padding:var(--space-8);animation:sheet .14s var(--ease);box-shadow:var(--shadow-modal)}
+/* List B #9 (motion-design): modal entrance was 140ms — the skill's modal/dialog band is 300–400ms (a focus shift needs time to land); sheet keyframes unchanged (opacity + 14px). */
+.modal{background:var(--surface);color:var(--ink);width:min(560px,100%);max-height:88vh;overflow:auto;overscroll-behavior:contain;border-radius:4px 4px 0 0;padding:var(--space-8);animation:sheet .3s var(--ease);box-shadow:var(--shadow-modal)}
 @media(min-width:700px){.overlay{place-items:center}.modal{border-radius:var(--radius-sm)}}
 .modal-head{display:flex;align-items:flex-start;gap:var(--space-3)}
 /* Mobile fix 9 (1 Dec 2026): drag handle for bottom sheets — shown on phones only. */
@@ -1441,7 +1442,7 @@ function cardHTML(l,featured,idx){
     + title), CardContent (price, trip estimate, includes, meta), Separator,
     CardFooter (hostline + actions). Gap spacing, no margin-top chains. */
  var availBadge=l.paused?'<span class="badge badge-outline">Paused</span>':(l.avail?'<span class="badge badge-default">Available this week</span>':'<span class="badge badge-outline">Booked this week</span>');
- return '<article class="card'+(featured?' featured':'')+'" style="--i:'+Math.min(idx||0,11)+'"><div class="ph">'
+ return '<article class="card'+(featured?' featured':'')+'" style="--i:'+Math.min(idx||0,7)+'"><div class="ph">'
  +'<button class="ph-btn" onclick="openDetail('+l.id+')" aria-label="View '+esc(l.title)+'"><img src="'+l.img+'" alt="'+esc(l.title)+'" width="800" height="600" loading="lazy"></button>'+favBadge
  +'<button class="heart" aria-pressed="'+fav+'" aria-label="'+(fav?'Remove ':'Save ')+esc(l.title)+' '+(fav?'from':'to')+' favourites" onclick="toggleFav('+l.id+')">'+HEART+'</button></div>'
  +'<div class="bd"><div class="card-header"><div class="card-top">'+availBadge+'<span class="card-rating">'+stars(l.rating)+' ('+l.reviews+')</span></div><h3 class="card-title"><button class="title-btn" onclick="openDetail('+l.id+')">'+esc(l.title)+'</button></h3></div>'
